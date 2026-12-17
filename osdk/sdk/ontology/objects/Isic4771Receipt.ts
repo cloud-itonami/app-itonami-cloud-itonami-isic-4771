@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { InventoryItem } from './InventoryItem.js';
-import type { RetailTransaction } from './RetailTransaction.js';
+import type { Isic4771SchemeEntry } from './Isic4771SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,39 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace QualityConcern {
+export namespace Isic4771Receipt {
   export type PropertyKeys =
-    | 'affectedUnits'
-    | 'concernType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'reportedAt'
-    | 'severity'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly inventoryItem: InventoryItem.ObjectSet;
-    readonly sourceTransaction: RetailTransaction.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4771SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedUnits'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly affectedUnits: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ConcernType'
-     */
-    readonly concernType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace QualityConcern {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,21 +70,39 @@ export namespace QualityConcern {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReportedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly reportedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'Severity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly severity: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace QualityConcern {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<QualityConcern, QualityConcern.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4771Receipt, Isic4771Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityConcern.Props = keyof QualityConcern.Props,
-  > = $Osdk.Instance<QualityConcern, OPTIONS, K>;
+    K extends keyof Isic4771Receipt.Props = keyof Isic4771Receipt.Props,
+  > = $Osdk.Instance<Isic4771Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof QualityConcern.Props = keyof QualityConcern.Props,
+    K extends keyof Isic4771Receipt.Props = keyof Isic4771Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface QualityConcern extends $ObjectTypeDefinition {
+export interface Isic4771Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'QualityConcern';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4771Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: QualityConcern.ObjectSet;
-    props: QualityConcern.Props;
-    linksType: QualityConcern.Links;
-    strictProps: QualityConcern.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'QualityConcern';
-    description: 'A flagged quality issue related to an apparel, footwear, or leather-goods item, tracked for resolution.';
-    displayName: 'Quality Concern';
+    objectSet: Isic4771Receipt.ObjectSet;
+    props: Isic4771Receipt.Props;
+    linksType: Isic4771Receipt.Links;
+    strictProps: Isic4771Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4771Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4771.';
+    displayName: 'ISIC-4771 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,31 +160,24 @@ export interface QualityConcern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      inventoryItem: $ObjectMetadata.Link<InventoryItem, true>;
-      sourceTransaction: $ObjectMetadata.Link<RetailTransaction, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4771SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedUnits'
+       *   display name: 'CanonicalTargetId'
        */
-      affectedUnits: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ConcernType'
-       */
-      concernType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,12 +193,6 @@ export interface QualityConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,21 +205,39 @@ export interface QualityConcern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'OntologyVerificationState'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReportedAt'
+       *   display name: 'ReceiptId'
        */
-      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Severity'
+       *   display name: 'RepositoryAnchorId'
        */
-      severity: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface QualityConcern extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.QualityConcern';
+    rid: 'ri.Isic4771Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const QualityConcern = {
+export const Isic4771Receipt = {
   type: 'object',
-  apiName: 'QualityConcern',
+  apiName: 'Isic4771Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.QualityConcern',
+    rid: 'ri.Isic4771Receipt',
   },
-} satisfies QualityConcern & { internalDoNotUseMetadata: { rid: string } } as QualityConcern;
+} satisfies Isic4771Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4771Receipt;
